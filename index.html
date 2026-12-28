@@ -15,7 +15,8 @@ body{padding:0;margin:0}
 .hub .cielo{position:relative;overflow:hidden;color:#fff;height:calc(286px + env(safe-area-inset-top,0px));background:linear-gradient(180deg,#0B4A63 0%,#14748F 48%,#E9A66B 96%,var(--bg) 99%)}
 .hub .cielo[data-h="t"]{background:linear-gradient(180deg,#2A2A55 0%,#8A3F5C 52%,#F0935A 96%,var(--bg) 99%)}
 .hub .cielo[data-h="n"]{background:linear-gradient(180deg,#050B1A 0%,#0C2140 55%,#1B4768 96%,var(--bg) 99%)}
-.cielo::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--bg)}.cielo svg.esc{position:absolute;left:0;right:0;bottom:1px;width:100%;height:168px;overflow:visible}
+.cielo::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--bg)}/* el dibujo no pasa de 1100 px de ancho: más grande, la central se salía por arriba. Las olas y las estrellas siguen a los lados */
+.cielo svg.esc{position:absolute;left:50%;transform:translateX(-50%);bottom:1px;width:min(100%,1100px);height:168px;overflow:visible}
 .cielo .astro{fill:#FFE3A8}.cielo[data-h="t"] .astro{fill:#FFC98A}.cielo[data-h="n"] .astro{fill:#E6EEF8}
 .cielo .estr{display:none;fill:#fff}.cielo[data-h="n"] .estr{display:block}
 .cielo .edif{fill:#0A2233}.cielo[data-h="t"] .edif{fill:#22162E}.cielo[data-h="n"] .edif{fill:#040A14}
@@ -61,12 +62,12 @@ body{padding:0;margin:0}
 <main class="hub" id="hub" hidden>
 <header class="cielo" id="cielo" data-h="n">
 <svg class="esc" viewBox="0 0 800 190" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-<g class="estr"><circle cx="270" cy="30" r="1.4"/><circle cx="330" cy="58" r="1"/><circle cx="392" cy="20" r="1.6"/><circle cx="446" cy="50" r="1"/><circle cx="505" cy="14" r="1.2"/><circle cx="590" cy="64" r="1"/><circle cx="640" cy="24" r="1.4"/><circle cx="150" cy="44" r="1.2"/><circle cx="80" cy="18" r="1"/><circle cx="720" cy="48" r="1.2"/></g>
+<g class="estr"><g id="es3"><circle cx="270" cy="30" r="1.4"/><circle cx="330" cy="58" r="1"/><circle cx="392" cy="20" r="1.6"/><circle cx="446" cy="50" r="1"/><circle cx="505" cy="14" r="1.2"/><circle cx="590" cy="64" r="1"/><circle cx="640" cy="24" r="1.4"/><circle cx="150" cy="44" r="1.2"/><circle cx="80" cy="18" r="1"/><circle cx="720" cy="48" r="1.2"/></g><use href="#es3" x="-800"/><use href="#es3" x="800"/></g>
 <circle class="astro" cx="535" cy="66" r="19"/>
 <g class="edif"><path d="M396 150V96a30 30 0 0 1 60 0v54z"/><path d="M456 150v-36h92v36zM548 150v-22h34v22zM344 150v-28h52v28zM300 150v-16h44v16z"/><path d="M470 114V74h5v40zM590 150V92h3v58zM580 100h23v2h-23zM583 110h17v2h-17z"/></g>
 <g class="luz"><path d="M466 124h7v5h-7zM482 124h7v5h-7zM498 124h7v5h-7zM514 124h7v5h-7zM530 124h7v5h-7zM354 131h6v5h-6zM368 131h6v5h-6zM382 131h6v5h-6zM558 136h6v4h-6zM423 104h6v6h-6z"/><circle cx="472.5" cy="73" r="2"/><circle cx="591.5" cy="91" r="1.8"/></g>
-<g class="olas"><path class="mar1" d="M0 150q25-7 50 0t50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0V190H0z"/></g>
-<path class="mar2" d="M0 176q100-12 200 0t200 0 200 0 200 0V190H0z"/></svg>
+<g class="olas"><path class="mar1" d="M-1200 150q25-7 50 0t50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0V190H-1200z"/></g>
+<path class="mar2" d="M-1200 176q100-12 200 0t200 0 200 0 200 0 200 0 200 0 200 0 200 0 200 0 200 0 200 0 200 0 200 0 200 0 200 0 200 0V190H-1200z"/></svg>
 <div class="c-in"><div class="c-top"><small id="fecha"></small><button type="button" id="tema" aria-label="Cambiar entre claro y oscuro"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button><button type="button" id="cta" aria-label="Tu cuenta"></button></div>
 <h1><span id="saludo">Hola</span><b id="nom"></b></h1></div></header>
 <div class="cuerpo" id="cuerpo"><section id="pasos" hidden aria-label="Primeros pasos"></section><a class="turno" id="turno" href="cambios/" hidden></a>
